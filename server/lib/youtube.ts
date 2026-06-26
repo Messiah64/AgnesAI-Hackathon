@@ -19,7 +19,7 @@ type VideoItem = {
 };
 
 export async function searchVideos(query: string): Promise<VideoCandidateInput[]> {
-  if (!hasYoutube) return fallbackCandidates(query);
+  if (!hasYoutube) return fallbackCandidates(query, "No YouTube API key is configured.");
 
   try {
     const searchUrl = new URL("https://www.googleapis.com/youtube/v3/search");
@@ -157,6 +157,153 @@ function curatedFallbackCandidates(query: string, fallbackReason: string): Video
         "Curtis Buchanan",
         "A chairmaking lesson on boring leg holes in a seat blank.",
         411,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/lumber|grain|hardwood|softwood|wood selection|board selection/.test(lower)) {
+    return [
+      curatedVideo(
+        "8hYWU5PMi64",
+        "How to Choose Lumber for Woodworking",
+        "Wood and Shop",
+        "A beginner-friendly guide to choosing lumber for woodworking projects.",
+        704,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "m2m6v581PZs",
+        "How To Select The Best Grain From Your Lumber",
+        "WOOD magazine",
+        "A focused lesson on choosing grain patterns for woodworking parts.",
+        611,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/table saw|rip|ripping|crosscut|crosscutting|cut list|cutting/.test(lower)) {
+    return [
+      curatedVideo(
+        "SkHSrz4k2sE",
+        "How to Use a Table Saw for Beginners (Start Here)",
+        "Training Hands Academy",
+        "A beginner table saw lesson covering safe setup and first cuts.",
+        776,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "QKBI6eWCVLM",
+        "Table Saw Basics: The Ultimate Beginner's Guide",
+        "Shopfix",
+        "A broader table saw guide for safe and accurate woodworking cuts.",
+        2641,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/mortise|tenon|joint|joinery/.test(lower)) {
+    return [
+      curatedVideo(
+        "aBodzmUGtdw",
+        "How to make a Mortise and Tenon Joint - The Three Joints",
+        "Paul Sellers",
+        "A captioned mortise-and-tenon lesson from a woodworking instructor.",
+        1796,
+        true,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "bm36OJTL08I",
+        "How to Make Simple Mortise & Tenon Joints",
+        "Newton Makes",
+        "A concise walkthrough of simple mortise-and-tenon joinery.",
+        125,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/sand|sanding|grit|surface prep|surface preparation/.test(lower)) {
+    return [
+      curatedVideo(
+        "KiE4Pk_gu50",
+        "Sanding Technique and Grits - 2 Minute Tuesday",
+        "Jonathan Katz-Moses",
+        "A concise explanation of sanding technique and grit selection.",
+        199,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "phl1qp9nT-U",
+        "Sanding Basics: Grit Progression Lesson Two",
+        "Sam Beauford Woodworking Institute",
+        "A focused sanding grit progression lesson.",
+        275,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/finish|finishing|polyurethane|oil|danish oil|varnish|stain/.test(lower)) {
+    return [
+      curatedVideo(
+        "07tEoVUlAWQ",
+        "How to Apply Polyurethane to Wood | Easy Guide to Finishing Wood with Polyurethane",
+        "Angela Marie Made",
+        "A practical polyurethane application tutorial for wood projects.",
+        474,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "SWLm-3_iogw",
+        "The only finish woodworkers need",
+        "Lincoln St. Woodworks",
+        "A popular woodworking finish walkthrough using oil-based finishes.",
+        768,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "oFwWrAq47io",
+        "Wood Finishes - A Quick Guide",
+        "Rag 'n' Bone Brown",
+        "A comparison of common wood finishes including varnish, oil, lacquer, and polyurethane.",
+        419,
+        false,
+        fallbackReason,
+      ),
+    ];
+  }
+
+  if (/glue|glue-up|clamp|clamping|dry fit|dry fitting|assembly/.test(lower)) {
+    return [
+      curatedVideo(
+        "nJxSmn2M5Z8",
+        "Windsor Stool Drilling and Glue Up",
+        "WoodworkersJournal",
+        "A woodworking glue-up lesson involving chair/stool parts and alignment.",
+        793,
+        false,
+        fallbackReason,
+      ),
+      curatedVideo(
+        "GxsN6hm3JvU",
+        "How to Make a Chair - Part 1 | Woodworking",
+        "SIKANA English",
+        "A step-by-step woodworking lesson for chair assembly basics.",
+        1254,
         false,
         fallbackReason,
       ),
