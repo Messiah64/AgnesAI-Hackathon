@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coursify Pitch</title>
+    <link rel="stylesheet" href="./pitch.css" />
+  </head>
+  <body>
+    <main class="deck" aria-live="polite">
+      <section class="slide active" data-slide="1" aria-label="Problem and current solutions">
+        <div class="slide-copy">
+          <p class="slide-kicker">Problem</p>
+          <h1>Students do not lack content. They lack a path.</h1>
+          <p class="lead">
+            Learning from the internet means bouncing between videos, PDFs, notes, and AI chats without a curriculum.
+          </p>
+
+          <div class="comparison-grid" aria-label="Current solution gaps">
+            <article>
+              <span>YouTube search</span>
+              <strong>Endless videos, no sequence.</strong>
+            </article>
+            <article>
+              <span>MOOCs</span>
+              <strong>Structured, but fixed and slow.</strong>
+            </article>
+            <article>
+              <span>Chatbots</span>
+              <strong>Answers, not a course you can take.</strong>
+            </article>
+          </div>
+        </div>
+
+        <figure class="slide-visual visual-right">
+          <img src="./assets/problem-chaos.png" alt="Student overwhelmed by scattered online learning resources" />
+        </figure>
+
+        <div class="bottom-line">
+          <span>Goal</span>
+          <strong>Turn messy intent into a guided learning journey.</strong>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="2" aria-label="Coursify solution and validation">
+        <figure class="slide-visual visual-left">
+          <img src="./assets/validation-session.png" alt="Students reviewing a Coursify course prototype together" />
+        </figure>
+
+        <div class="slide-copy solution-copy">
+          <p class="slide-kicker">Solution + Validation</p>
+          <h1>Coursify turns any goal into a course.</h1>
+          <p class="lead">
+            Agnes plans the curriculum, YouTube supplies learning sources, and Coursify wraps it into videos, summaries,
+            quizzes, progress, cover art, and a public library.
+          </p>
+
+          <div class="flow-row" aria-label="Coursify course generation flow">
+            <span>Goal</span>
+            <span>Outline</span>
+            <span>Videos</span>
+            <span>Quiz</span>
+            <span>Publish</span>
+          </div>
+
+          <div class="validation-card">
+            <div>
+              <b>17</b>
+              <span>students</span>
+            </div>
+            <div>
+              <b>5</b>
+              <span>days</span>
+            </div>
+            <p>We tested the prototype with students and folded feedback into the final build.</p>
+          </div>
+
+          <div class="feedback-grid">
+            <article>
+              <span>Suggestion</span>
+              <p>“Do not make me edit YouTube queries.”</p>
+              <strong>Final: editable lesson titles only; queries are hidden and regenerated.</strong>
+            </article>
+            <article>
+              <span>Suggestion</span>
+              <p>“Course generation should be faster.”</p>
+              <strong>Final: Agnes + YouTube lesson work runs in parallel.</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="3" aria-label="Agnes AI usage, tech stack, and business plan">
+        <div class="slide-copy tech-copy">
+          <p class="slide-kicker">Agnes AI Core</p>
+          <h1>Agnes is the engine, not the wrapper.</h1>
+          <p class="lead">
+            Coursify uses Agnes before, during, and after generation: planning, recommendation, content creation,
+            validation, and fallback handling.
+          </p>
+
+          <div class="agnes-grid">
+            <article>
+              <span>1</span>
+              <strong>Structured JSON curriculum</strong>
+            </article>
+            <article>
+              <span>2</span>
+              <strong>Semantic video selection</strong>
+            </article>
+            <article>
+              <span>3</span>
+              <strong>Summaries + quiz generation</strong>
+            </article>
+            <article>
+              <span>4</span>
+              <strong>ImageGen course covers</strong>
+            </article>
+            <article>
+              <span>5</span>
+              <strong>Validation, repair, fallbacks</strong>
+            </article>
+          </div>
+
+          <div class="stack-row" aria-label="Technology stack">
+            <span>React</span>
+            <span>Vite</span>
+            <span>Hono</span>
+            <span>Agnes API</span>
+            <span>YouTube API</span>
+            <span>Supabase</span>
+            <span>Netlify</span>
+          </div>
+
+          <div class="future-strip">
+            <span>Future SaaS</span>
+            <strong>$5/month student plan</strong>
+            <p>Saved courses, private libraries, transcript mode, class workspaces, and campus deployment.</p>
+          </div>
+        </div>
+
+        <figure class="slide-visual visual-right architecture">
+          <img src="./assets/agnes-architecture.png" alt="Agnes AI powering curriculum, video, quiz, image, validation, and database modules" />
+        </figure>
+      </section>
+    </main>
+
+    <nav class="deck-controls" aria-label="Slide navigation">
+      <button class="control" type="button" data-action="prev" aria-label="Previous slide">Back</button>
+      <div class="dots" role="tablist" aria-label="Slides">
+        <button class="dot active" type="button" data-go="0" aria-label="Go to slide 1"></button>
+        <button class="dot" type="button" data-go="1" aria-label="Go to slide 2"></button>
+        <button class="dot" type="button" data-go="2" aria-label="Go to slide 3"></button>
+      </div>
+      <button class="control primary" type="button" data-action="next" aria-label="Next slide">Next</button>
+      <span class="counter" aria-hidden="true">1 / 3</span>
+    </nav>
+
+    <script src="./pitch.js"></script>
+  </body>
+</html>
